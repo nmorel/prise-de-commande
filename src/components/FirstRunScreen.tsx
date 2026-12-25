@@ -6,6 +6,7 @@ import { IconUpload } from './Icons';
 
 interface FirstRunScreenProps {
   corruptedStorage: boolean;
+  storageError: string | null;
   onLoadExample: () => void;
   onStartFromScratch: () => void;
   onImportMenu: (menu: Menu) => void;
@@ -23,6 +24,7 @@ function isIosNonStandalone(): boolean {
 
 export function FirstRunScreen({
   corruptedStorage,
+  storageError,
   onLoadExample,
   onStartFromScratch,
   onImportMenu,
@@ -73,6 +75,12 @@ export function FirstRunScreen({
           <div class="alert-box" role="alert">
             Les données locales enregistrées étaient endommagées. Une copie brute a été conservée
             dans le navigateur. Choisissez comment repartir.
+          </div>
+        )}
+
+        {storageError && (
+          <div class="alert-box" role="alert">
+            {storageError}
           </div>
         )}
 

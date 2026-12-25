@@ -571,7 +571,6 @@ button:disabled {
 .bottom-bar-total-wrap {
   flex: 1 1 auto;
   min-width: 0;
-  overflow: hidden;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
@@ -592,7 +591,7 @@ button:disabled {
   white-space: nowrap;
 }
 
-.subtotal-btn {
+.btn-primary.subtotal-btn {
   flex: 0 0 auto;
   display: inline-flex;
   align-items: center;
@@ -608,9 +607,9 @@ button:disabled {
 
 @media (max-width: 380px) {
   .order-bottom-bar {
-    gap: 6px;
-    padding-left: calc(8px + var(--safe-left));
-    padding-right: calc(8px + var(--safe-right));
+    gap: 5px;
+    padding-left: calc(6px + var(--safe-left));
+    padding-right: calc(6px + var(--safe-right));
   }
 
   .bottom-bar-utils {
@@ -618,7 +617,7 @@ button:disabled {
   }
 
   .bottom-bar-utils .icon-btn {
-    min-width: 40px;
+    min-width: 38px;
     min-height: 44px;
   }
 
@@ -627,12 +626,13 @@ button:disabled {
   }
 
   .bottom-bar-total {
-    font-size: 1.12rem;
+    font-size: 1.02rem;
   }
 
-  .subtotal-btn {
-    padding: 0 11px;
-    font-size: 0.86rem;
+  .btn-primary.subtotal-btn {
+    min-height: 44px;
+    padding: 0 10px;
+    font-size: 0.82rem;
     gap: 2px;
   }
 }

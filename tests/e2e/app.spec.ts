@@ -208,28 +208,35 @@ test.describe('Prise de commande PWA E2E', () => {
         expect(overflow, `Overflow at ${viewport.width}x${viewport.height}`).toBe(false);
       }
 
-      // Verify bottom bar controls do not overlap at 320px even with 117,00 €+ total
+      // Verify bottom bar controls do not overlap or clip at 320px even with 1 200+ € total
       await page.setViewportSize({ width: 320, height: 640 });
-      const p150 = page.getByRole('button', { name: /Pression C 150cl/ });
-      for (let i = 0; i < 7; i += 1) {
-        await p150.click(); // 7 * 19 € = 133,00 €
-      }
-      await expect(page.getByTestId('running-total')).toHaveText(/133,00\s*€/);
+      await page.evaluate(() => {
+        localStorage.setItem(
+          'prise-de-commande:v1:order',
+          JSON.stringify({ schema: 1, qty: { 'p-pc-150': 65 } }), // 65 * 19 € = 1 235,00 €
+        );
+      });
+      await page.reload();
+      await expect(page.getByTestId('running-total')).toHaveText(/1[\s\u00A0\u202F]235,00\s*€/);
 
       const undoBox = await page.getByRole('button', { name: 'Annuler la dernière action' }).boundingBox();
+      const wrapBox = await page.locator('.bottom-bar-total-wrap').boundingBox();
       const totalBox = await page.getByTestId('running-total').boundingBox();
       const subtotalBox = await page.getByRole('button', { name: /Sous-total/ }).boundingBox();
-      expect(undoBox && totalBox && subtotalBox).toBeTruthy();
+      expect(undoBox && wrapBox && totalBox && subtotalBox).toBeTruthy();
       expect(undoBox!.x + undoBox!.width).toBeLessThanOrEqual(totalBox!.x + 1);
+      expect(totalBox!.x).toBeGreaterThanOrEqual(wrapBox!.x - 1);
       expect(totalBox!.x + totalBox!.width).toBeLessThanOrEqual(subtotalBox!.x + 1);
+      expect(subtotalBox!.x + subtotalBox!.width).toBeLessThanOrEqual(320);
 
       // Verify desktop undo button works even after removing the last item
       await page.setViewportSize({ width: 1280, height: 800 });
+      await page.getByRole('button', { name: /Pression A 25cl/ }).click();
       const desktopUndo = page.getByRole('button', { name: 'Annuler la dernière action' });
       await expect(desktopUndo).toBeVisible();
       await expect(desktopUndo).toBeEnabled();
       await desktopUndo.click();
-      await expect(page.getByTestId('summary-total')).toHaveText(/114,00\s*€/);
+      await expect(page.getByTestId('summary-total')).toHaveText(/1[\s\u00A0\u202F]235,00\s*€/);
     } finally {
       await srv.close();
     }

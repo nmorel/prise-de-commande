@@ -47,6 +47,7 @@ export function App() {
       <>
         <FirstRunScreen
           corruptedStorage={store.corruptedStorage}
+          storageError={store.storageError}
           onLoadExample={() => {
             store.loadExampleMenu();
             navigate('order');
