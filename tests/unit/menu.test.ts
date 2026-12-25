@@ -50,7 +50,7 @@ describe('menu domain operations', () => {
     expect(cross.categories[1]!.slots[10]?.name).toBe('Soft 33cl');
   });
 
-  test('duplicates product with a fresh id', () => {
+  test('duplicates product into empty slot with fresh id, and refuses occupied slot', () => {
     const menu = createExampleBuvetteMenu();
     const catId = menu.categories[0]!.id;
     const duped = duplicateProductTo(menu, catId, 1, catId, 0);
@@ -59,6 +59,24 @@ describe('menu domain operations', () => {
     expect(copy.name).toBe(orig.name);
     expect(copy.priceCents).toBe(orig.priceCents);
     expect(copy.id).not.toBe(orig.id);
+
+    // Target slot 2 is occupied by Soft 33cl -> must stay untouched
+    const blocked = duplicateProductTo(duped, catId, 1, catId, 2);
+    expect(blocked).toBe(duped);
+    expect(blocked.categories[0]!.slots[2]?.name).toBe('Soft 33cl');
+  });
+
+  test('rejects stale upsert that would create duplicate product IDs across slots', () => {
+    const menu = createExampleBuvetteMenu();
+    const catId = menu.categories[0]!.id;
+    const existingId = menu.categories[0]!.slots[1]!.id;
+    const result = upsertProduct(menu, catId, 0, {
+      id: existingId,
+      name: 'Stale edit',
+      priceCents: 300,
+      color: 'blue',
+    });
+    expect(result).toBeNull();
   });
 
   test('suggests left or above neighbor color for new slots', () => {

@@ -113,6 +113,16 @@ export function upsertProduct(
   if (!existingCat) return null;
 
   const existingSlot = existingCat.slots[slotIndex] ?? null;
+  if (input.id) {
+    for (const cat of menu.categories) {
+      for (let i = 0; i < cat.slots.length; i += 1) {
+        const slot = cat.slots[i];
+        if (slot && slot.id === input.id && (cat.id !== categoryId || i !== slotIndex)) {
+          return null;
+        }
+      }
+    }
+  }
   const product: Product = {
     id: input.id ?? existingSlot?.id ?? generateId(),
     name: trimmedName,
@@ -222,6 +232,7 @@ export function duplicateProductTo(
 
   const sourceProduct = fromCat.slots[fromSlot] ?? null;
   if (!sourceProduct) return menu;
+  if (toCat.slots[toSlot] !== null) return menu;
 
   const clone: Product = {
     ...sourceProduct,

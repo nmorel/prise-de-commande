@@ -95,7 +95,7 @@ export function useAppStore(): AppStore {
   const snackbarTimerRef = useRef<number | null>(null);
   const snackbarSeqRef = useRef(0);
 
-  const persist = useCallback((key: string, value: unknown) => {
+  const persist = useCallback((key: string, value: unknown): boolean => {
     const ok = saveJsonToStorage(window.localStorage, key, value);
     if (!ok) {
       setStorageError(
@@ -104,6 +104,7 @@ export function useAppStore(): AppStore {
     } else {
       setStorageError(null);
     }
+    return ok;
   }, []);
 
   const showSnackbar = useCallback(
@@ -164,10 +165,12 @@ export function useAppStore(): AppStore {
   }, []);
 
   const commitMenu = useCallback(
-    (nextMenu: Menu, clearActiveOrder = false) => {
+    (nextMenu: Menu, clearActiveOrder = false): boolean => {
+      if (!persist(STORAGE_KEYS.menu, nextMenu)) {
+        return false;
+      }
       setMenuState(nextMenu);
       setCorruptedStorage(false);
-      persist(STORAGE_KEYS.menu, nextMenu);
 
       if (clearActiveOrder) {
         const empty = createEmptyOrder();
@@ -184,6 +187,7 @@ export function useAppStore(): AppStore {
           return pruned;
         });
       }
+      return true;
     },
     [persist],
   );
@@ -203,8 +207,9 @@ export function useAppStore(): AppStore {
 
   const loadExampleMenu = useCallback(() => {
     const preset = createExampleBuvetteMenu();
-    commitMenu(preset, true);
-    showSnackbar('Menu exemple « Buvette » chargé.');
+    if (commitMenu(preset, true)) {
+      showSnackbar('Menu exemple « Buvette » chargé.');
+    }
   }, [commitMenu, showSnackbar]);
 
   const startFromScratch = useCallback(() => {
@@ -214,8 +219,9 @@ export function useAppStore(): AppStore {
 
   const importMenu = useCallback(
     (nextMenu: Menu) => {
-      commitMenu(nextMenu, true);
-      showSnackbar('Menu importé avec succès.');
+      if (commitMenu(nextMenu, true)) {
+        showSnackbar('Menu importé avec succès.');
+      }
     },
     [commitMenu, showSnackbar],
   );
@@ -306,8 +312,7 @@ export function useAppStore(): AppStore {
       if (!menu) return false;
       const result = upsertProduct(menu, categoryId, slotIndex, input);
       if (!result) return false;
-      commitMenu(result.menu, false);
-      return true;
+      return commitMenu(result.menu, false);
     },
     [commitMenu, menu],
   );
@@ -349,8 +354,7 @@ export function useAppStore(): AppStore {
       if (!menu) return null;
       const res = addCategory(menu, name);
       if (!res) return null;
-      commitMenu(res.menu, false);
-      return res.category.id;
+      return commitMenu(res.menu, false) ? res.category.id : null;
     },
     [commitMenu, menu],
   );

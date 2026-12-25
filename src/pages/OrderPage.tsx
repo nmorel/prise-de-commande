@@ -148,6 +148,8 @@ export function OrderPage({
                 totalCents={totalCents}
                 itemCount={itemCount}
                 isSheet={false}
+                canUndo={store.canUndo}
+                onUndo={store.undoOrderStep}
                 onSetQty={store.setQuantity}
                 onClear={store.clearOrder}
                 onComplete={store.completeOrder}

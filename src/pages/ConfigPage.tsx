@@ -119,8 +119,9 @@ export function ConfigPage({ menu, store, swStatus, onNavigateOrder }: ConfigPag
       {placement && (
         <div class="placement-banner" role="status">
           <span>
-            Touchez une case pour {placement.kind === 'move' ? 'déplacer' : 'dupliquer'} «{' '}
-            {placement.productName} »
+            {placement.kind === 'move'
+              ? `Touchez une case pour déplacer « ${placement.productName} »`
+              : `Touchez une case vide pour dupliquer « ${placement.productName} »`}
           </span>
           <button
             type="button"

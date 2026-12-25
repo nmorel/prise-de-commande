@@ -27,6 +27,7 @@ function pwaServiceWorkerPlugin(basePath: string): Plugin {
   return {
     name: 'prise-de-commande-sw',
     apply: 'build',
+    enforce: 'post',
     configResolved(config) {
       publicDir = config.publicDir;
     },

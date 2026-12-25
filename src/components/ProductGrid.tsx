@@ -105,14 +105,17 @@ export function ProductGrid({
           const color = getPaletteEntry(product.color);
           const qty = mode === 'order' ? (quantities?.[product.id] ?? 0) : 0;
           const sizeClass = getTileNameSizeClass(product.name);
+          const blockedDuplicateTarget =
+            mode === 'config' && placement?.kind === 'duplicate' && !isSource;
 
           return (
             <button
               key={slotIndex}
               type="button"
+              disabled={blockedDuplicateTarget}
               class={`tile tile-product ${qty > 0 ? 'tile-product--active' : ''} ${
                 isSource ? 'tile-product--source' : ''
-              } ${placement && !isSource ? 'tile-drop-target' : ''}`}
+              } ${placement?.kind === 'move' && !isSource ? 'tile-drop-target' : ''}`}
               style={{ '--tile-bg': color.bg, '--tile-fg': color.fg } as Record<string, string>}
               data-slot={slotIndex}
               data-product-id={product.id}
@@ -121,8 +124,10 @@ export function ProductGrid({
                   ? `${product.name}, ${formatCents(product.priceCents)}${qty > 0 ? `, quantité ${qty}` : ''}`
                   : placement
                     ? isSource
-                      ? `Annuler le déplacement de ${product.name}`
-                      : `Échanger ou placer sur ${product.name}`
+                      ? `Annuler l'action sur ${product.name}`
+                      : placement.kind === 'duplicate'
+                        ? `Emplacement occupé par ${product.name}`
+                        : `Échanger avec ${product.name}`
                     : `Modifier ${product.name}, ${formatCents(product.priceCents)}`
               }
               onClick={() => {

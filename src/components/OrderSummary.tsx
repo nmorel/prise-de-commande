@@ -2,13 +2,15 @@ import { useEffect } from 'preact/hooks';
 import { formatCents } from '../domain/money';
 import { getPaletteEntry } from '../domain/palette';
 import type { OrderLine, PaymentMethod } from '../domain/types';
-import { IconCard, IconCash, IconClose, IconMinus, IconPlus, IconTrash } from './Icons';
+import { IconCard, IconCash, IconClose, IconMinus, IconPlus, IconTrash, IconUndo } from './Icons';
 
 interface OrderSummaryContentProps {
   lines: readonly OrderLine[];
   totalCents: number;
   itemCount: number;
   isSheet: boolean;
+  canUndo?: boolean;
+  onUndo?: () => void;
   onClose?: () => void;
   onSetQty: (productId: string, qty: number) => void;
   onClear: () => void;
@@ -20,6 +22,8 @@ export function OrderSummaryContent({
   totalCents,
   itemCount,
   isSheet,
+  canUndo,
+  onUndo,
   onClose,
   onSetQty,
   onClear,
@@ -40,6 +44,17 @@ export function OrderSummaryContent({
         </div>
 
         <div class="summary-header-actions">
+          {!isSheet && onUndo && (
+            <button
+              type="button"
+              class="icon-btn icon-btn--ghost"
+              aria-label="Annuler la dernière action"
+              disabled={!canUndo}
+              onClick={onUndo}
+            >
+              <IconUndo size={18} />
+            </button>
+          )}
           {!isEmpty && (
             <button
               type="button"
