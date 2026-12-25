@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#111214"/>
+  <rect x="76" y="76" width="164" height="164" rx="28" fill="#1B7F3B"/>
+  <rect x="272" y="76" width="164" height="164" rx="28" fill="#FFD21F"/>
+  <rect x="76" y="272" width="164" height="164" rx="28" fill="#2563DB"/>
+  <rect x="272" y="272" width="164" height="164" rx="28" fill="#C9252D"/>
+  <circle cx="212" cy="112" r="24" fill="#111214"/>
+  <text x="212" y="121" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="26" font-weight="800" fill="#F4F1EA">1</text>
+  <rect x="110" y="164" width="96" height="16" rx="8" fill="#FFFFFF" opacity="0.9"/>
+  <rect x="128" y="192" width="60" height="12" rx="6" fill="#FFFFFF" opacity="0.65"/>
+  <rect x="306" y="164" width="96" height="16" rx="8" fill="#111214" opacity="0.88"/>
+  <rect x="324" y="192" width="60" height="12" rx="6" fill="#111214" opacity="0.6"/>
+  <rect x="110" y="360" width="96" height="16" rx="8" fill="#FFFFFF" opacity="0.9"/>
+  <rect x="128" y="388" width="60" height="12" rx="6" fill="#FFFFFF" opacity="0.65"/>
+  <rect x="306" y="360" width="96" height="16" rx="8" fill="#FFFFFF" opacity="0.9"/>
+  <rect x="324" y="388" width="60" height="12" rx="6" fill="#FFFFFF" opacity="0.65"/>
+</svg>
