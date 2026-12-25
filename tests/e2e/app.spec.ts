@@ -183,6 +183,19 @@ test.describe('Prise de commande PWA E2E', () => {
       await page.getByRole('button', { name: /Eau 50cl/ }).click();
       await page.getByRole('button', { name: /Retour consigne/ }).click();
       await expect(page.getByTestId('running-total')).toHaveText(/0,50\s*€/);
+
+      // Complete order to trigger 5s snackbar, then open product editor and verify
+      // focus remains in the price field after the snackbar auto-dismisses
+      await page.getByRole('button', { name: /Sous-total/ }).click();
+      await page.getByRole('button', { name: 'Espèces' }).click();
+      await expect(page.getByTestId('snackbar')).toBeVisible();
+      await page.getByRole('button', { name: 'Configurer les boutons' }).click();
+      await page.locator('[data-slot="0"]').click();
+      const priceInput = page.getByLabel('Prix (€)');
+      await priceInput.click();
+      await expect(page.getByTestId('snackbar')).toBeHidden({ timeout: 7_000 });
+      await expect(priceInput).toBeFocused();
+      await page.keyboard.press('Escape');
     } finally {
       await srv.close();
     }

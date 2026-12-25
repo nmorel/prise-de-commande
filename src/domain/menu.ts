@@ -30,15 +30,6 @@ export function createCategory(name: string, id = generateId()): Category {
   };
 }
 
-export function createEmptyMenu(): Menu {
-  return {
-    schema: SCHEMA_VERSION,
-    cols: GRID_COLS,
-    rows: GRID_ROWS,
-    categories: [],
-  };
-}
-
 export function createStarterMenu(): Menu {
   return {
     schema: SCHEMA_VERSION,

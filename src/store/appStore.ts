@@ -169,6 +169,7 @@ export function useAppStore(): AppStore {
       if (!persist(STORAGE_KEYS.menu, nextMenu)) {
         return false;
       }
+      dismissSnackbar();
       setMenuState(nextMenu);
       setCorruptedStorage(false);
 
@@ -189,7 +190,7 @@ export function useAppStore(): AppStore {
       }
       return true;
     },
-    [persist],
+    [dismissSnackbar, persist],
   );
 
   const commitOrderWithUndo = useCallback(

@@ -35,6 +35,9 @@ export function ProductEditorDialog({
 
   useEffect(() => {
     nameInputRef.current?.focus();
+  }, []);
+
+  useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
